@@ -1,5 +1,4 @@
 #include "backend.hpp"
-
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include <cstring>
@@ -29,8 +28,8 @@ vk::DescriptorType descriptor_type(BufferType type) {
 }
 
 VKAPI_ATTR VkBool32 VKAPI_CALL validation_message(
-    VkDebugUtilsMessageSeverityFlagBitsEXT, VkDebugUtilsMessageTypeFlagsEXT,
-    const VkDebugUtilsMessengerCallbackDataEXT *data, void *) {
+    vk::DebugUtilsMessageSeverityFlagBitsEXT, vk::DebugUtilsMessageTypeFlagsEXT,
+    const vk::DebugUtilsMessengerCallbackDataEXT *data, void *) {
   std::cerr << "Vulkan: " << data->pMessage << '\n';
   return VK_FALSE;
 }

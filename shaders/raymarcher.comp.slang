@@ -14,7 +14,7 @@ ConstantBuffer<Frame> frame;
 
 [shader("compute")]
 [numthreads(8, 8, 1)]
-void main(uint3 id SV_DispatchThreadID) {
+void main(uint3 id: SV_DispatchThreadID) {
   if (any(id.xy >= frame.resolution))
     return;
 
