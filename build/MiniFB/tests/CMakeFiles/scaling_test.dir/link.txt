@@ -1,0 +1,1 @@
+/usr/sbin/c++ -Wl,--dependency-file=CMakeFiles/scaling_test.dir/link.d CMakeFiles/scaling_test.dir/scaling.c.o -o scaling_test  ../libminifb.a /usr/lib/libGLX.so /usr/lib/libOpenGL.so /usr/lib/libXrandr.so /usr/lib/libXrender.so /usr/lib/libXext.so /usr/lib/libX11.so -lxkbcommon

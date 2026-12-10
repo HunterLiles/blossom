@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/hunter/Projects/software-renderer/build/cmake_install.cmake",
+		"/home/hunter/Projects/software-renderer/build/MiniFB/cmake_install.cmake",
+		"/home/hunter/Projects/software-renderer/build/MiniFB/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

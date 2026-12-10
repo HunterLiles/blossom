@@ -1,0 +1,206 @@
+[
+{
+  "directory": "/home/hunter/Projects/software-renderer/build",
+  "command": "/usr/sbin/c++  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -Wall -fopenmp -o CMakeFiles/tinyrenderer.dir/src/main.cpp.o -c /home/hunter/Projects/software-renderer/src/main.cpp",
+  "file": "/home/hunter/Projects/software-renderer/src/main.cpp",
+  "output": "CMakeFiles/tinyrenderer.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_common.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_common.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_common.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_common.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/c++ -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c++11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_cpp.cpp.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_cpp.cpp",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_cpp.cpp",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_cpp.cpp.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_cpu_x86.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_cpu_x86.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_cpu_x86.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_cpu_x86.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_internal.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_internal.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_internal.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_internal.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_stretch.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_stretch.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v3 -o CMakeFiles/minifb.dir/src/MiniFB_stretch_avx2.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_avx2.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_avx2.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_stretch_avx2.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_stretch_neon.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_neon.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_neon.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_stretch_neon.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_stretch_sse2.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_sse2.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_stretch_sse2.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_stretch_sse2.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_timer.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_timer.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_timer.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_timer.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_utf8.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_utf8.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_utf8.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_utf8.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/gl/MiniFB_GL.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/gl/MiniFB_GL.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/gl/MiniFB_GL.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/gl/MiniFB_GL.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/x11/X11MiniFB.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/x11/X11MiniFB.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/x11/X11MiniFB_scale_funcs.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_scale_funcs.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_scale_funcs.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/x11/X11MiniFB_scale_funcs.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/x11/X11MiniFB_text.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_text.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_text.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/x11/X11MiniFB_text.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_linux.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_linux.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_linux.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_linux.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -march=x86-64-v2 -o CMakeFiles/minifb.dir/src/MiniFB_evdev_keys.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_evdev_keys.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_evdev_keys.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_evdev_keys.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/minifb.dir/src/MiniFB_xkb.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_xkb.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/MiniFB_xkb.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/MiniFB_xkb.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc -DMINIFB_HAS_XKBCOMMON -DMINIFB_HAS_XRANDR -DMINIFB_STRETCH_AVX2 -DMINIFB_USE_X86_64_V2 -DUSE_OPENGL_API -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -I/home/hunter/Projects/software-renderer/MiniFB/src -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/minifb.dir/src/x11/X11MiniFB_text_xkb.c.o -c /home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_text_xkb.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/src/x11/X11MiniFB_text_xkb.c",
+  "output": "MiniFB/CMakeFiles/minifb.dir/src/x11/X11MiniFB_text_xkb.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/minifb_version_info.dir/examples/version_info.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/version_info.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/version_info.c",
+  "output": "MiniFB/CMakeFiles/minifb_version_info.dir/examples/version_info.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/noise.dir/examples/noise.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/noise.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/noise.c",
+  "output": "MiniFB/CMakeFiles/noise.dir/examples/noise.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/input_events.dir/examples/input_events.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/input_events.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/input_events.c",
+  "output": "MiniFB/CMakeFiles/input_events.dir/examples/input_events.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/hidpi.dir/examples/hidpi.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/hidpi.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/hidpi.c",
+  "output": "MiniFB/CMakeFiles/hidpi.dir/examples/hidpi.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/multiple_windows.dir/examples/multiple_windows.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/multiple_windows.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/multiple_windows.c",
+  "output": "MiniFB/CMakeFiles/multiple_windows.dir/examples/multiple_windows.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/timer.dir/examples/timer.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/timer.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/timer.c",
+  "output": "MiniFB/CMakeFiles/timer.dir/examples/timer.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/fullscreen.dir/examples/fullscreen.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/fullscreen.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/fullscreen.c",
+  "output": "MiniFB/CMakeFiles/fullscreen.dir/examples/fullscreen.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/hide_cursor.dir/examples/hide_cursor.c.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/hide_cursor.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/hide_cursor.c",
+  "output": "MiniFB/CMakeFiles/hide_cursor.dir/examples/hide_cursor.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB",
+  "command": "/usr/sbin/c++  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c++11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/input_events_cpp.dir/examples/input_events_cpp.cpp.o -c /home/hunter/Projects/software-renderer/MiniFB/examples/input_events_cpp.cpp",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/examples/input_events_cpp.cpp",
+  "output": "MiniFB/CMakeFiles/input_events_cpp.dir/examples/input_events_cpp.cpp.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/src -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/scaling_test.dir/scaling.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/scaling.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/scaling.c",
+  "output": "MiniFB/tests/CMakeFiles/scaling_test.dir/scaling.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/src -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/stretch_mode_test.dir/stretch_mode.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/stretch_mode.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/stretch_mode.c",
+  "output": "MiniFB/tests/CMakeFiles/stretch_mode_test.dir/stretch_mode.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/mouse_events_test.dir/mouse_events.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/mouse_events.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/mouse_events.c",
+  "output": "MiniFB/tests/CMakeFiles/mouse_events_test.dir/mouse_events.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/keyboard_events_test.dir/keyboard_events.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/keyboard_events.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/keyboard_events.c",
+  "output": "MiniFB/tests/CMakeFiles/keyboard_events_test.dir/keyboard_events.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/window_events_test.dir/window_events.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/window_events.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/window_events.c",
+  "output": "MiniFB/tests/CMakeFiles/window_events_test.dir/window_events.c.o"
+},
+{
+  "directory": "/home/hunter/Projects/software-renderer/build/MiniFB/tests",
+  "command": "/usr/sbin/cc  -I/home/hunter/Projects/software-renderer/MiniFB/include -I/home/hunter/Projects/software-renderer/build/MiniFB/generated -std=c11 -Wall -Wextra -Wno-switch -Wno-unused-function -Wno-unused-parameter -Wno-implicit-fallthrough -O2 -o CMakeFiles/window_title_test.dir/window_title.c.o -c /home/hunter/Projects/software-renderer/MiniFB/tests/window_title.c",
+  "file": "/home/hunter/Projects/software-renderer/MiniFB/tests/window_title.c",
+  "output": "MiniFB/tests/CMakeFiles/window_title_test.dir/window_title.c.o"
+}
+]
