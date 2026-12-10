@@ -1,7 +1,4 @@
-#include "lighting.slang"
-#include "relief.slang"
-
-[vk::binding(0, 0)][vk::image_format("rgba8")] RWTexture2D<float4> result;
+#include "sdf.slang"
 
 struct Frame {
   float4 camera_rotation;
@@ -11,68 +8,59 @@ struct Frame {
   float relief_depth;
   uint max_steps;
   float max_distance;
-  float2 relief_bounds;
 };
 
+[vk::binding(0, 0)][vk::image_format("rgba8")] RWTexture2D<float4> result;
 [vk::binding(1, 0)] ConstantBuffer<Frame> frame;
-
+[vk::binding(2, 0)] Texture2D<float4> albedo_texture;
+[vk::binding(3, 0)] Sampler2D<float4> relief_texture;
 [vk::binding(4, 0)] RWStructuredBuffer<uint> sdf_steps;
 
-float3 camera_ray(uint2 pixel) {
-  float2 screen = (2.0 * (float2(pixel) + 0.5) - float2(frame.resolution)) /
-                  float(frame.resolution.y);
-  screen.y = -screen.y;
+static const float HIT_EPSILON = 0.0005;
 
-  float4 rotation = frame.camera_rotation;
-  float3 ray = normalize(float3(screen, -1.73205));
-  float3 cross_term = 2.0 * cross(rotation.xyz, ray);
-  return ray + rotation.w * cross_term + cross(rotation.xyz, cross_term);
-}
+float scene_sdf(float3 point) { return cube_sdf(point, frame.cube_size * 0.5); }
 
-float3 shade_hit(ReliefHit hit, uint2 texture_size) {
-  Surface surface = hit.surface;
-  float3 encoded = relief_texture.SampleLevel(hit.uv, 0.0).rgb;
-  float3 smooth_normal = surface_normal(encoded, surface);
-  float3 wall_normal =
-      normalize(surface.normal + hit.slope.x * surface.tangent +
-                hit.slope.y * surface.bitangent);
-
-  float wall = smoothstep(0.75, 2.0, length(hit.slope));
-  float3 normal = normalize(lerp(smooth_normal, wall_normal, wall));
-  float3 albedo =
-      sample_relief_albedo(hit.uv, texture_size, hit.cell_uv, hit.slope, wall);
-  return shade(albedo, normal);
-}
+#include "lighting.slang"
+#include "textures.slang"
 
 [shader("compute")][numthreads(8, 8, 1)] void
 main(uint3 id : SV_DispatchThreadID) {
   if (any(id.xy >= frame.resolution))
     return;
 
-  Ray ray = {frame.camera_position, camera_ray(id.xy)};
-  float3 color = float3(0.0);
+  float2 screen = (2.0 * (float2(id.xy) + 0.5) - float2(frame.resolution)) /
+                  float(frame.resolution.y);
+  screen.y = -screen.y;
+  float fov_scale = tan(radians(90 * 0.5)); // fov
+  float4 rotation = frame.camera_rotation;
+  float3 direction = normalize(float3(screen * fov_scale, -1.0));
+  float3 cross_term = 2.0 * cross(rotation.xyz, direction);
+  direction =
+      direction + rotation.w * cross_term + cross(rotation.xyz, cross_term);
+
+  float dist = 0.0;
   uint steps = 0;
+  float3 color = float3(0.0);
+  while (steps < frame.max_steps && dist < frame.max_distance) {
+    float3 point = frame.camera_position + dist * direction;
+    float step_dist = abs(scene_sdf(point));
+    ++steps;
+    if (step_dist <= HIT_EPSILON) {
+      float3 surface_normal = normal(point);
+      float3x3 axes = box_axes(surface_normal);
+      float2 uv = saturate(0.5 + mul(axes, point).xy / frame.cube_size);
+      float3 local_ray = mul(axes, direction);
+      float2 uv_dir =
+          local_ray.xy * sign(local_ray.z) / max(abs(local_ray.z), 0.25);
+      float offset = depth_offset(uv) * (frame.relief_depth / frame.cube_size);
+      uv = saturate(uv + offset * uv_dir);
 
-  float2 range = float2(0.0, frame.max_distance);
-  float half_size = 0.5 * frame.cube_size;
-  float half_bounds = half_size + frame.relief_bounds.y;
-  if (clip_cube(ray, half_bounds, range)) {
-    float2 core = range;
-    float half_core = half_size + frame.relief_bounds.x;
-    if (range.x > 0.0 && half_core > 0.0 && clip_cube(ray, half_core, core))
-      range.y = min(range.y, core.x + 1e-5);
-
-    ReliefQuery query;
-    query.ray = ray;
-    query.face_size = frame.cube_size;
-    query.depth = frame.relief_depth;
-    query.height_bounds = frame.relief_bounds;
-    query.max_steps = frame.max_steps;
-    albedo_texture.GetDimensions(query.texture_size.x, query.texture_size.y);
-
-    ReliefHit hit;
-    if (trace_cube_relief(query, range, steps, hit))
-      color = shade_hit(hit, query.texture_size);
+      float3 bump = relief_texture.SampleLevel(uv, 0.0).rgb * 255.0 - 128.0;
+      color = lighting(sample_albedo(uv), normalize(mul(bump, axes)),
+                       AO(point, surface_normal));
+      break;
+    }
+    dist += step_dist;
   }
 
   result[id.xy] = float4(color, 1.0);

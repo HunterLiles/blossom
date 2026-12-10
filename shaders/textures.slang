@@ -1,27 +1,36 @@
-[vk::binding(2, 0)] Texture2D<float4> albedo_texture;
-
-[vk::binding(3, 0)] Sampler2D<float4> relief_texture;
-
-float3 sample_albedo(float2 uv, uint2 size) {
+float3 sample_albedo(float2 uv) {
+#ifdef SCENE_TEXTURE_ARRAY
+  Texture2D<float4> texture = scene_textures[0];
+#else
+  Texture2D<float4> texture = albedo_texture;
+#endif
+  uint2 size;
+  texture.GetDimensions(size.x, size.y);
   int2 texel = min(int2(saturate(uv) * float2(size)), int2(size) - 1);
-  return albedo_texture.Load(int3(texel, 0)).rgb;
+  return texture.Load(int3(texel, 0)).rgb;
 }
 
-float3 sample_relief_albedo(float2 uv, uint2 size, float2 cell, float2 slope,
-                            float wall) {
-  float3 albedo = sample_albedo(uv, size);
-  if (wall == 0.0)
-    return albedo;
-
-  float2 axis = abs(slope.x) >= abs(slope.y) ? float2(1, 0) : float2(0, 1);
-  float2 upper_edge = 1.0 - step(0.0, slope);
-  float2 shoulder_uv = uv + axis * (upper_edge - cell) / float2(size);
-  return lerp(albedo, sample_albedo(shoulder_uv, size), wall);
+float4 sample_relief(float2 uv) {
+#ifdef SCENE_TEXTURE_ARRAY
+  return scene_textures[1].SampleLevel(relief_sampler, uv, 0.0);
+#else
+  return relief_texture.SampleLevel(uv, 0.0);
+#endif
 }
 
-float3 surface_normal(float3 encoded, Surface surface) {
-  float3 tangent_normal = encoded * 255.0 - 128.0;
-  return normalize(tangent_normal.x * surface.tangent +
-                   tangent_normal.y * surface.bitangent +
-                   tangent_normal.z * surface.normal);
+float depth_offset(float2 uv) {
+  return (128.0 - sample_relief(uv).a * 255.0) / 128.0;
+}
+
+float3x3 box_axes(float3 surface_normal) {
+  float3 axis_weight = abs(surface_normal);
+  uint axis = axis_weight.x >= axis_weight.y ? 0u : 1u;
+  if (axis_weight.z > axis_weight[axis])
+    axis = 2;
+
+  float3 face = float3(0.0);
+  face[axis] = surface_normal[axis] < 0.0 ? -1.0 : 1.0;
+  float3 bitangent =
+      axis == 1 ? float3(0.0, 0.0, face.y) : float3(0.0, -1.0, 0.0);
+  return float3x3(cross(face, bitangent), bitangent, face);
 }

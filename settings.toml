@@ -1,0 +1,14 @@
+[engine]
+max_steps = 256
+max_distance = 10_000.0
+
+[shader]
+cube_size = 1
+relief_depth = 0.045
+pixel_size = 5
+sdf_count = 1 # This scene has one cube. Set to 0 for the sky alone.
+
+[scene]
+# Paths are relative to assets/. Material names come from assets/materials.toml.
+textures = ["crate.png", "crate-depth.png"]
+material = "crate"

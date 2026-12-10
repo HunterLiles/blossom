@@ -1,2 +1,4 @@
-build/*
-.cache/*
+/target/
+/build/
+/.cache/
+/settings.[0-9]*.tmp

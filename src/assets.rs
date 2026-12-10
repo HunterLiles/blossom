@@ -1,4 +1,7 @@
-use std::{fs, io, path::Path};
+use std::{
+    fs, io,
+    path::{Component, Path},
+};
 
 use glam::Vec3;
 use stb_image::image::{LoadResult, load_from_memory_with_depth};
@@ -36,70 +39,65 @@ impl RgbaImage {
             }
         }
     }
-}
 
-pub struct MaterialTextures {
-    pub albedo: RgbaImage,
-    pub relief: RgbaImage,
-    pub relief_bounds: [f32; 2],
-}
-
-impl MaterialTextures {
-    pub fn load(
-        albedo_path: impl AsRef<Path>,
-        depth_path: impl AsRef<Path>,
-        surface_size: [f32; 2],
-        relief_depth: f32,
-    ) -> Result<Self> {
-        if surface_size
-            .iter()
-            .any(|&size| !size.is_finite() || size <= 0.0)
-            || !relief_depth.is_finite()
-            || relief_depth < 0.0
+    pub fn load_asset(name: &str) -> Result<Self> {
+        let path = Path::new(name);
+        if name.is_empty()
+            || path
+                .components()
+                .any(|part| !matches!(part, Component::Normal(_)))
         {
-            return Err("Material surface size and relief depth are invalid".into());
+            return Err(format!("Expected a texture path relative to assets/, got {name}").into());
         }
+        Self::load(Path::new("assets").join(path))
+    }
 
-        let albedo = RgbaImage::load(albedo_path)?;
-        let mut depth = load_depth(&albedo, depth_path.as_ref())?;
-        taper_depth_edges(&mut depth, albedo.extent, surface_size, relief_depth);
-        let [min_depth, max_depth] = depth.iter().fold([u8::MAX, u8::MIN], |[low, high], &d| {
-            [low.min(d), high.max(d)]
-        });
-        let relief_bounds =
-            [max_depth, min_depth].map(|d| (128.0 - f32::from(d)) * (relief_depth / 128.0));
-        let relief = bake_relief(albedo.extent, &depth, surface_size, relief_depth);
-
-        Ok(Self {
-            albedo,
-            relief,
-            relief_bounds,
-        })
+    pub fn bake_depth(&self, scale: f32) -> Self {
+        let mut depth = self
+            .pixels
+            .chunks_exact(4)
+            .map(|pixel| pixel[0])
+            .collect::<Vec<_>>();
+        smooth_depth(&mut depth, self.extent);
+        taper_depth_edges(&mut depth, self.extent, [1.0; 2], scale);
+        bake_relief(self.extent, &depth, [1.0; 2], scale)
     }
 }
 
-fn load_depth(albedo: &RgbaImage, path: &Path) -> Result<Vec<u8>> {
-    match RgbaImage::load(path) {
-        Ok(depth) if depth.extent == albedo.extent => {
-            Ok(depth.pixels.chunks_exact(4).map(|texel| texel[0]).collect())
-        }
-        Ok(_) => Err(format!("{} must match the albedo dimensions", path.display()).into()),
-        Err(error)
-            if error
-                .downcast_ref::<io::Error>()
-                .is_some_and(|error| error.kind() == io::ErrorKind::NotFound) =>
-        {
-            Ok(albedo
-                .pixels
-                .chunks_exact(4)
-                .map(|texel| {
-                    let [red, green, blue] = [texel[0], texel[1], texel[2]].map(u32::from);
-                    let luma = (54 * red + 183 * green + 19 * blue + 128) >> 8;
-                    255 - luma as u8
+fn smooth_depth(depth: &mut [u8], extent: Extent) {
+    const WEIGHTS: [u32; 5] = [1, 4, 6, 4, 1];
+    const TOTAL_WEIGHT: u32 = 16 * 16;
+    let [width, height] = extent.map(|axis| axis as usize);
+    let mut horizontal = vec![0; depth.len()];
+
+    for (row, filtered) in depth
+        .chunks_exact(width)
+        .zip(horizontal.chunks_exact_mut(width))
+    {
+        for (x, value) in filtered.iter_mut().enumerate() {
+            *value = WEIGHTS
+                .iter()
+                .enumerate()
+                .map(|(offset, &weight)| {
+                    let column = (x + offset).saturating_sub(2).min(width - 1);
+                    weight * u32::from(row[column])
                 })
-                .collect())
+                .sum::<u32>();
         }
-        Err(error) => Err(error),
+    }
+
+    for (y, row) in depth.chunks_exact_mut(width).enumerate() {
+        for (x, value) in row.iter_mut().enumerate() {
+            let sum = WEIGHTS
+                .iter()
+                .enumerate()
+                .map(|(offset, &weight)| {
+                    let row = (y + offset).saturating_sub(2).min(height - 1);
+                    weight * horizontal[row * width + x]
+                })
+                .sum::<u32>();
+            *value = ((sum + TOTAL_WEIGHT / 2) / TOTAL_WEIGHT) as u8;
+        }
     }
 }
 

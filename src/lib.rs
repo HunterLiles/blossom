@@ -88,10 +88,17 @@ pub struct TextureBinding<'a> {
     pub linear_filter: bool,
 }
 
+pub struct TextureArray<'a> {
+    pub binding: u32,
+    pub sampler_binding: u32,
+    pub capacity: u32,
+    /// Each entry is an image and its sRGB flag.
+    pub images: &'a [(&'a RgbaImage, bool)],
+}
+
 pub struct Config {
     pub title: String,
     pub window_size: Extent,
-    pub render_size: Extent,
     pub output_binding: u32,
     pub output_format: ImageFormat,
     pub present_mode: PresentMode,
@@ -105,7 +112,6 @@ impl Default for Config {
         Self {
             title: "Compute renderer".into(),
             window_size: [1280, 720],
-            render_size: [480, 270],
             output_binding: 0,
             output_format: ImageFormat::Rgba8,
             present_mode: PresentMode::Fifo,
@@ -142,9 +148,9 @@ pub struct Engine {
     pipeline_layout: Arc<PipelineLayout>,
     buffers: Buffers,
     resource_writes: Vec<WriteDescriptorSet>,
-    target: RenderTarget,
+    target: Option<RenderTarget>,
     output_binding: u32,
-    render_size: Extent,
+    output_format: Format,
     gpu_timer: Option<GpuTimer>,
     _debug: Option<DebugUtilsMessenger>,
 }
@@ -176,6 +182,26 @@ impl Engine {
         event_loop: &ActiveEventLoop,
         config: Config,
         textures: &[TextureBinding<'_>],
+    ) -> Result<Self> {
+        Self::create(event_loop, config, textures, None)
+    }
+
+    pub fn with_texture_array(
+        event_loop: &ActiveEventLoop,
+        config: Config,
+        textures: TextureArray<'_>,
+    ) -> Result<Self> {
+        if textures.images.is_empty() || textures.images.len() > textures.capacity as usize {
+            return Err("Texture list must fit the shader's texture array".into());
+        }
+        Self::create(event_loop, config, &[], Some(textures))
+    }
+
+    fn create(
+        event_loop: &ActiveEventLoop,
+        config: Config,
+        textures: &[TextureBinding<'_>],
+        texture_array: Option<TextureArray<'_>>,
     ) -> Result<Self> {
         if config.window_size.contains(&0) {
             return Err("Window dimensions must be nonzero".into());
@@ -243,6 +269,13 @@ impl Engine {
         if !physical.supported_features().scalar_block_layout {
             return Err("The Vulkan device must support scalarBlockLayout".into());
         }
+        if texture_array.is_some()
+            && !physical
+                .supported_features()
+                .shader_sampled_image_array_dynamic_indexing
+        {
+            return Err("The Vulkan device must support sampled texture array indexing".into());
+        }
         if !physical.supported_extensions().khr_swapchain {
             return Err("The Vulkan device must support swapchains".into());
         }
@@ -268,6 +301,7 @@ impl Engine {
                 },
                 enabled_features: DeviceFeatures {
                     scalar_block_layout: true,
+                    shader_sampled_image_array_dynamic_indexing: texture_array.is_some(),
                     maintenance4: physical.supported_features().maintenance4,
                     ..DeviceFeatures::empty()
                 },
@@ -298,8 +332,6 @@ impl Engine {
                 "The output format must support storage images, clearing and blitting".into(),
             );
         }
-        check_render_size(&device, config.render_size)?;
-
         let memory_allocator = Arc::new(StandardMemoryAllocator::new_default(device.clone()));
         let descriptor_allocator = Arc::new(StandardDescriptorSetAllocator::new(
             device.clone(),
@@ -362,7 +394,18 @@ impl Engine {
             .iter()
             .map(|(&binding, buffer)| WriteDescriptorSet::buffer(binding, buffer.clone()))
             .collect();
-        if !textures.is_empty() {
+        if !textures.is_empty() || texture_array.is_some() {
+            let linear_sampler = || {
+                Sampler::new(
+                    device.clone(),
+                    SamplerCreateInfo {
+                        mag_filter: Filter::Linear,
+                        min_filter: Filter::Linear,
+                        address_mode: [SamplerAddressMode::ClampToEdge; 3],
+                        ..Default::default()
+                    },
+                )
+            };
             let mut upload = AutoCommandBufferBuilder::primary(
                 command_allocator.clone(),
                 queue_family_index,
@@ -383,22 +426,50 @@ impl Engine {
                     return Err("Descriptor bindings must be unique".into());
                 }
 
-                let view = record_texture_upload(&memory_allocator, &mut upload, *texture)?;
+                let view = record_texture_upload(
+                    &memory_allocator,
+                    &mut upload,
+                    texture.image,
+                    texture.srgb,
+                )?;
                 let write = if texture.linear_filter {
-                    let sampler = Sampler::new(
-                        device.clone(),
-                        SamplerCreateInfo {
-                            mag_filter: Filter::Linear,
-                            min_filter: Filter::Linear,
-                            address_mode: [SamplerAddressMode::ClampToEdge; 3],
-                            ..Default::default()
-                        },
-                    )?;
-                    WriteDescriptorSet::image_view_sampler(binding, view, sampler)
+                    WriteDescriptorSet::image_view_sampler(binding, view, linear_sampler()?)
                 } else {
                     WriteDescriptorSet::image_view(binding, view)
                 };
                 resource_writes.push(write);
+            }
+            if let Some(array) = texture_array {
+                let mut layout = compute_binding(DescriptorType::SampledImage);
+                layout.descriptor_count = array.capacity;
+                if bindings.insert(array.binding, layout).is_some()
+                    || bindings
+                        .insert(
+                            array.sampler_binding,
+                            compute_binding(DescriptorType::Sampler),
+                        )
+                        .is_some()
+                {
+                    return Err("Descriptor bindings must be unique".into());
+                }
+
+                let mut views = array
+                    .images
+                    .iter()
+                    .map(|&(image, srgb)| {
+                        record_texture_upload(&memory_allocator, &mut upload, image, srgb)
+                    })
+                    .collect::<Result<Vec<_>>>()?;
+                views.resize(array.capacity as usize, views[0].clone());
+                resource_writes.push(WriteDescriptorSet::image_view_array(
+                    array.binding,
+                    0,
+                    views,
+                ));
+                resource_writes.push(WriteDescriptorSet::sampler(
+                    array.sampler_binding,
+                    linear_sampler()?,
+                ));
             }
 
             upload
@@ -418,20 +489,10 @@ impl Engine {
         let pipeline_layout = PipelineLayout::new(
             device.clone(),
             PipelineLayoutCreateInfo {
-                set_layouts: vec![layout.clone()],
+                set_layouts: vec![layout],
                 ..Default::default()
             },
         )?;
-        let target = RenderTarget::new(
-            &memory_allocator,
-            &descriptor_allocator,
-            layout,
-            &resource_writes,
-            config.output_binding,
-            format,
-            config.render_size,
-        )?;
-
         Ok(Self {
             presentation: Presentation::new(queue, surface, config.present_mode),
             window,
@@ -442,9 +503,9 @@ impl Engine {
             pipeline_layout,
             buffers,
             resource_writes,
-            target,
+            target: None,
             output_binding: config.output_binding,
-            render_size: config.render_size,
+            output_format: format,
             gpu_timer: None,
             _debug: debug,
         })
@@ -456,12 +517,6 @@ impl Engine {
 
     pub fn device_name(&self) -> &str {
         &self.device.physical_device().properties().device_name
-    }
-
-    pub fn set_render_size(&mut self, size: Extent) -> Result<()> {
-        check_render_size(&self.device, size)?;
-        self.render_size = size;
-        Ok(())
     }
 
     pub fn enable_gpu_timing(&mut self) -> Result<()> {
@@ -498,9 +553,9 @@ impl Engine {
         record: impl FnOnce(&mut Frame<'_>) -> Result<()>,
     ) -> Result<Option<FrameTiming>> {
         let window_size = self.window.inner_size().into();
-        if !self.presentation.prepare(window_size)? {
+        let Some(extent) = self.presentation.prepare(window_size)? else {
             return Ok(None);
-        }
+        };
 
         let gpu = self
             .gpu_timer
@@ -509,27 +564,33 @@ impl Engine {
             .transpose()?
             .flatten();
         let cpu_start = Instant::now();
-        if self.target.image.extent()[..2] != self.render_size {
-            self.target = RenderTarget::new(
+        if self
+            .target
+            .as_ref()
+            .is_none_or(|target| target.image.extent()[..2] != extent)
+        {
+            check_extent(&self.device, extent)?;
+            self.target = Some(RenderTarget::new(
                 &self.memory_allocator,
                 &self.descriptor_allocator,
                 self.pipeline_layout.set_layouts()[0].clone(),
                 &self.resource_writes,
                 self.output_binding,
-                self.target.image.format(),
-                self.render_size,
-            )?;
+                self.output_format,
+                extent,
+            )?);
         }
+        let target = self.target.as_mut().expect("Render target was created");
 
         let mut commands = AutoCommandBufferBuilder::primary(
             self.command_allocator.clone(),
             self.presentation.queue_family_index(),
             CommandBufferUsage::OneTimeSubmit,
         )?;
-        if self.target.needs_clear {
+        if target.needs_clear {
             commands.clear_color_image(ClearColorImageInfo {
                 clear_value: [0.0, 0.0, 0.0, 1.0].into(),
-                ..ClearColorImageInfo::image(self.target.image.clone())
+                ..ClearColorImageInfo::image(target.image.clone())
             })?;
         }
 
@@ -540,8 +601,8 @@ impl Engine {
         record(&mut Frame {
             commands: &mut commands,
             buffers: &self.buffers,
-            descriptors: &self.target.descriptors,
-            render_size: self.render_size,
+            descriptors: &target.descriptors,
+            extent,
             dispatched: false,
         })?;
 
@@ -550,14 +611,11 @@ impl Engine {
         }
 
         let record_time = cpu_start.elapsed();
-        let Some(submit_time) = self
-            .presentation
-            .present(commands, self.target.image.clone())?
-        else {
+        let Some(submit_time) = self.presentation.present(commands, target.image.clone())? else {
             return Ok(None);
         };
 
-        self.target.needs_clear = false;
+        target.needs_clear = false;
         if let Some(timer) = &mut self.gpu_timer {
             timer.submitted();
         }
@@ -572,13 +630,13 @@ pub struct Frame<'a> {
     commands: &'a mut Commands,
     buffers: &'a Buffers,
     descriptors: &'a Arc<DescriptorSet>,
-    render_size: Extent,
+    extent: Extent,
     dispatched: bool,
 }
 
 impl Frame<'_> {
-    pub fn render_size(&self) -> Extent {
-        self.render_size
+    pub fn extent(&self) -> Extent {
+        self.extent
     }
 
     pub fn read<T: bytemuck::Pod>(&self, binding: u32) -> Result<T> {
@@ -651,7 +709,7 @@ impl Frame<'_> {
             return Err("Workgroup dimensions must be nonzero".into());
         }
 
-        let [width, height] = self.render_size;
+        let [width, height] = self.extent;
         let [local_width, local_height] = local_size;
         unsafe {
             self.dispatch(
@@ -701,15 +759,16 @@ impl RenderTarget {
 fn record_texture_upload(
     allocator: &Arc<StandardMemoryAllocator>,
     commands: &mut Commands,
-    texture: TextureBinding<'_>,
+    texture: &RgbaImage,
+    srgb: bool,
 ) -> Result<Arc<ImageView>> {
-    let [width, height] = texture.image.extent;
+    let [width, height] = texture.extent;
     let texel_count = u64::from(width) * u64::from(height);
-    if texel_count == 0 || texel_count.checked_mul(4) != Some(texture.image.pixels.len() as u64) {
+    if texel_count == 0 || texel_count.checked_mul(4) != Some(texture.pixels.len() as u64) {
         return Err("Texture dimensions do not match the RGBA8 data".into());
     }
 
-    let format = if texture.srgb {
+    let format = if srgb {
         Format::R8G8B8A8_SRGB
     } else {
         Format::R8G8B8A8_UNORM
@@ -735,13 +794,13 @@ fn record_texture_upload(
                 | MemoryTypeFilter::HOST_SEQUENTIAL_WRITE,
             ..Default::default()
         },
-        texture.image.pixels.iter().copied(),
+        texture.pixels.iter().copied(),
     )?;
     commands.copy_buffer_to_image(CopyBufferToImageInfo::buffer_image(staging, image.clone()))?;
     Ok(ImageView::new_default(image)?)
 }
 
-fn check_render_size(device: &Device, size: Extent) -> Result<()> {
+fn check_extent(device: &Device, size: Extent) -> Result<()> {
     let limit = device.physical_device().properties().max_image_dimension2_d;
     if size.into_iter().any(|axis| axis == 0 || axis > limit) {
         return Err("Render dimensions must be nonzero and fit the device's image limits".into());

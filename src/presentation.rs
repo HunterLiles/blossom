@@ -55,16 +55,19 @@ impl Presentation {
         self.queue.queue_family_index()
     }
 
-    pub(crate) fn prepare(&mut self, size: Extent) -> Result<bool> {
+    pub(crate) fn prepare(&mut self, size: Extent) -> Result<Option<Extent>> {
         if size.contains(&0) {
-            return Ok(false);
+            return Ok(None);
         }
         if let Some(previous) = self.previous.take() {
             previous.wait(None)?;
             self.old_present_wait = None;
         }
         if !self.dirty && self.window_size == size {
-            return Ok(true);
+            return Ok(self.images.first().map(|image| {
+                let [width, height, _] = image.extent();
+                [width, height]
+            }));
         }
         self.dirty = true;
 
@@ -77,7 +80,7 @@ impl Presentation {
             })
         });
         if image_extent.contains(&0) {
-            return Ok(false);
+            return Ok(None);
         }
         if !caps
             .supported_usage_flags
@@ -158,9 +161,9 @@ impl Presentation {
                 self.images = images;
                 self.window_size = size;
                 self.dirty = false;
-                Ok(true)
+                Ok(Some(image_extent))
             }
-            Err(Validated::Error(VulkanError::OutOfDate)) => Ok(false),
+            Err(Validated::Error(VulkanError::OutOfDate)) => Ok(None),
             Err(error) => Err(error.into()),
         }
     }
